@@ -1,0 +1,17 @@
+from typing import List
+
+def minimum_total_path_sum(triangle: List[List[int]]) -> int:
+    if not triangle:
+        return 0
+    
+    # Создаем копию последней строки, чтобы хранить промежуточные результаты
+    dp = triangle[-1].copy()
+    
+    # Проходим снизу вверх по треугольнику
+    for row in reversed(range(len(triangle) - 1)):
+        for col in range(row + 1):
+            # Берем минимум справа и слева и добавляем к текущей ячейке
+            dp[col] = triangle[row][col] + min(dp[col], dp[col + 1])
+    
+    # Вершина треугольника теперь хранит минимальную сумму пути
+    return dp[0]
